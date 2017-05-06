@@ -10,7 +10,7 @@ Stew5 requires JRE 7 or later and JDBC drivers to connect your DBMS.
 User Guide
 ----------
 
-- This page is the substitution of a guide for English.
+- [[User Guide (English)|UserGuide_en]]
 - [[ユーザーガイド（日本語）|UserGuide_ja]]
 
 
