@@ -4,14 +4,12 @@ version 5.0 beta
 
 Preparation in progress.
 
-This document is derived from old version (Stew 4.x).
+**This document is derived from old version (Stew 4.x).**
 
 
 ## What Is Stew ?
 
-Stew is the database (SQL) tool with JDBC.
-
-For details, see "README.md".
+Stew is a tiny database (SQL) tool with JDBC.
 
 
 ## PRECAUTIONS
@@ -83,38 +81,16 @@ In GUI mode, executes "Edit Connectors" to start edit dialog.
 
 Connector has the following properties:
 
-Connector ID
-:   ID for connector command. Allows only ASCII letters (A-Za-z0-9).
-
-Connector Name
-:   The name to display at Prompt.
-
-Classpath
-:   Specifies classpath of JDBC driver. This form is same with -CLASSPATH option.
-
-Driver
-:   Specifies the driver class that implements java.sql.Driver.
-    (In GUI mode, you can use the "search Driver" button.)
-
-URL to connect
-:   Specifies JDBC URL (same as url at DriverManager.getConnection(url)).
-
-User
-:   Specifies the user ID.
-
-Password
-:   Specifies the password of its user ID.
-
-Encryption
-:   Specifies the type to save password into file.
-    See the next section.
-
-Readonly
-:   Is set to READONLY the connection, so that you can not run the commands that update.
- (., Which according to ReadOnly the command side)
-
-Auto Rollback
-:   If it was set, the transaction will be rollbacked automatically when disconnect.
+- Connector ID: ID for connector command. Allows only ASCII letters (A-Za-z0-9).
+- Connector Name: The name to display at Prompt.
+- Classpath: Specifies classpath of JDBC driver. This form is same with -CLASSPATH option.
+- Driver: Specifies the driver class that implements java.sql.Driver. (In GUI mode, you can use the "search Driver" button.)
+- URL to connect: Specifies JDBC URL (same as url at DriverManager.getConnection(url)).
+- User: Specifies the user ID.
+- Password: Specifies the password of its user ID.
+- Encryption: Specifies the type to save password into file. See also the next section.
+- Readonly: Sets a READONLY attribute to the connection, so that you can not run the commands that update. (., Which according to ReadOnly the command side)
+- Auto Rollback: If it was set, the transaction will be rollbacked automatically when disconnect.
 
 
 
@@ -122,11 +98,8 @@ Auto Rollback
 
 How to save the password, you can select the encryption process.
 
-PlainTextPassword
-:   Saves as plain text. (default)
-
-PbePassword
-:   You can store your password by using the PBE encryption.
+- PlainTextPassword: Saves as plain text. (default)
+- PbePassword: You can store your password by using the PBE encryption.
 
 
 ### Anonymous Connector
