@@ -7,6 +7,101 @@ Preparation in progress.
 **This document is derived from old version (Stew 4.x).**
 
 
+- [What Is Stew ?](#what-is-stew-)
+- [PRECAUTIONS](#precautions)
+    - [Password Management](#password-management)
+    - [Rollback Does Not Work When The Connection Is Disconnecting](#rollback-does-not-work-when-the-connection-is-disconnecting)
+- [Installation](#installation)
+- [Running App](#running-app)
+- [Uninstallation](#uninstallation)
+- [Usage](#usage)
+    - [Configuration Of "Connector"](#configuration-of--connector-)
+    - [About Password Management](#about-password-management)
+    - [Anonymous Connector](#anonymous-connector)
+    - [Interactive Mode](#interactive-mode)
+    - [Non-interactive Mode](#non-interactive-mode)
+    - [Alias](#alias)
+- [Commands](#commands)
+    - [connect - Connects to database (built-in)](#connect---connects-to-database-built-in)
+    - [disconnect - Disconnects from database (built-in)](#disconnect---disconnects-from-database-built-in)
+    - [commit - Commits current transaction (built-in)](#commit---commits-current-transaction-built-in)
+    - [rollback - Rollbacks current transaction (built-in)](#rollback---rollbacks-current-transaction-built-in)
+    - [-e - Evaluates multiple commands (built-in)](#-e---evaluates-multiple-commands-built-in)
+    - [-f - Executes file content as command (built-in)](#-f---executes-file-content-as-command-built-in)
+    - [-s - Executes file content as script (built-in) \<improved feature in version 4.1\>](#-s---executes-file-content-as-script-built-in--improved-feature-in-version-41-)
+    - [cd - Changes current directory (built-in)](#cd---changes-current-directory-built-in)
+    - [@ - Displays directories (built-in)](#----displays-directories-built-in)
+    - [? - Displays System Properties (built-in)](#---displays-system-properties-built-in)
+    - [alias - Registers alias (built-in)](#alias---registers-alias-built-in)
+    - [unalias - Removes alias (built-in)](#unalias---removes-alias-built-in)
+    - [exit - Exits application (built-in)](#exit---exits-application-built-in)
+    - [load - Executes file content as SQL](#load---executes-file-content-as-sql)
+    - [import - Imports from file](#import---imports-from-file)
+    - [export - Exports to file](#export---exports-to-file)
+    - [time - Measures time to execute SQL](#time---measures-time-to-execute-sql)
+    - [find - Finds table names](#find---finds-table-names)
+    - [report - Reports database info](#report---reports-database-info)
+    - [download - Downloads a column as file](#download---downloads-a-column-as-file)
+    - [upload - Uploads file data to a column](#upload---uploads-file-data-to-a-column)
+    - [wait - Waits for specified interval](#wait---waits-for-specified-interval)
+- [The GUI Mode](#the-gui-mode)
+    - [Common Behaviors](#common-behaviors)
+    - [Main Window](#main-window)
+    - [Input/Output Area ( text area )](#inputoutput-area--text-area-)
+    - [Paste Paths Into The Text Area Via DnD \<new feature in version 4.2\>](#paste-paths-into-the-text-area-via-dnd--new-feature-in-version-42-)
+    - [Result Set Table](#result-set-table)
+    - [Database Info Tree](#database-info-tree)
+    - [Main Menu](#main-menu)
+    - [Status Bar](#status-bar)
+    - [Saving Configuration](#saving-configuration)
+    - [Key Binding](#key-binding)
+- [Menus in the GUI Mode](#menus-in-the-gui-mode)
+    - [File - New Window (N) Ctrl-N](#file---new-window-n-ctrl-n)
+    - [File - Close Window (C) Ctrl-W](#file---close-window-c-ctrl-w)
+    - [File - Quit (Q) Ctrl-Q](#file---quit-q-ctrl-q)
+    - [Edit - Cut (T) Ctrl-X](#edit---cut-t-ctrl-x)
+    - [Edit - Copy (C) Ctrl-C](#edit---copy-c-ctrl-c)
+    - [Edit - Paste (P) Ctrl-V](#edit---paste-p-ctrl-v)
+    - [Edit - Select All (A) Ctrl-A](#edit---select-all-a-ctrl-a)
+    - [Edit - Find (F) Ctrl-F](#edit---find-f-ctrl-f)
+    - [Edit - Toggle focus (G) Ctrl-G \<improved feature in version 4.2\>](#edit---toggle-focus-g-ctrl-g--improved-feature-in-version-42-)
+    - [Edit - Clear Message (M)](#edit---clear-message-m)
+    - [View - Show Status Bar (S)](#view---show-status-bar-s)
+    - [View - Show Column Number (C)](#view---show-column-number-c)
+    - [View - Show Info Tree (I)](#view---show-info-tree-i)
+    - [View - Always On Top (T)](#view---always-on-top-t)
+    - [View - Refresh (R) F5](#view---refresh-r-f5)
+    - [View - Widen Column Width (W) Ctrl-.(period)](#view---widen-column-width-w-ctrl-period)
+    - [View - Narrow Column Width (N) Ctrl-,(comma)](#view---narrow-column-width-n-ctrl-comma)
+    - [View - Adjust Column Width (A) Ctrl-/(slash)](#view---adjust-column-width-a-ctrl-slash)
+    - [View - Auto Adjust Mode (M)](#view---auto-adjust-mode-m)
+    - [Command - Execute (X) Ctrl-M](#command---execute-x-ctrl-m)
+    - [Command - BREAK (B) Ctrl-Pause(Break)](#command---break-b-ctrl-pausebreak)
+    - [Command - History Back (P) Ctrl-Up](#command---history-back-p-ctrl-up)
+    - [Command - History Next (N) Ctrl-Down](#command---history-next-n-ctrl-down)
+    - [Command - Show All Histories(A) \<new feature in version 4.2\>](#command---show-all-historiesa--new-feature-in-version-42-)
+    - [Command - Rollback (R)](#command---rollback-r)
+    - [Command - Commit (M)](#command---commit-m)
+    - [Command - Connect (C) Ctrl-E](#command---connect-c-ctrl-e)
+    - [Command - Disconnect (D) Ctrl-D](#command---disconnect-d-ctrl-d)
+    - [Command - Post-Proccess (0)](#command---post-proccess-0)
+    - [Command - Encryption Key (K)](#command---encryption-key-k)
+    - [Command - Edit Connectors (E)](#command---edit-connectors-e)
+    - [Data - Sort (S) Alt-S](#data---sort-s-alt-s)
+    - [Data - Import File (I)](#data---import-file-i)
+    - [Data - Export File (E) Ctrl-Shift-S](#data---export-file-e-ctrl-shift-s)
+    - [Help - Show Help](#help---show-help)
+    - [Help - About Stew](#help---about-stew)
+- [Properties](#properties)
+    - [net.argius.stew.properties - Location Of Properties File](#netargiusstewproperties---location-of-properties-file)
+    - [net.argius.stew.directory - Working Directory](#netargiusstewdirectory---working-directory)
+    - [net.argius.stew.query.timeout - Query Timeout](#netargiusstewquerytimeout---query-timeout)
+    - [net.argius.stew.rowcount.limit - Limit Of Display Result Row Count](#netargiusstewrowcountlimit---limit-of-display-result-row-count)
+    - [net.argius.stew.command.Import.batch.limit - Limit Of Import Command Using Batch](#netargiusstewcommandimportbatchlimit---limit-of-import-command-using-batch)
+    - [net.argius.stew.ui.window.resident - Regident](#netargiusstewuiwindowresident---regident)
+    - [Logger Configurations](#logger-configurations)
+
+
 ## What Is Stew ?
 
 Stew is a tiny database (SQL) tool with JDBC.
@@ -34,7 +129,24 @@ For details, see [How To Use - Configuration Of "Connector"](#configuration-of-c
 
 ## Installation
 
-Just extract the package archive file.
+Run the following command.
+
+```sh
+$ curl -fsSL http://bit.ly/inststew5 | sh
+```
+
+or
+
+```sh
+$ curl -fsSL https://goo.gl/2C55M4 | sh
+```
+
+Both of these urls are shortened of `https://raw.githubusercontent.com/argius/Stew5/master/install.sh`.
+
+To uninstall, remove `~/.stew` and `$(which stew5)`.
+
+
+You need only to download, see [the releases page](https://github.com/argius/Stew5/releases).
 
 
 ## Running App
