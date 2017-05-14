@@ -8,6 +8,7 @@ Preparation in progress.
 
 
 - [What Is Stew ?](#what-is-stew-)
+- [Getting Started](#getting-started)
 - [PRECAUTIONS](#precautions)
     - [Password Management](#password-management)
     - [Rollback Does Not Work When The Connection Is Disconnecting](#rollback-does-not-work-when-the-connection-is-disconnecting)
@@ -15,7 +16,7 @@ Preparation in progress.
 - [Running App](#running-app)
 - [Uninstallation](#uninstallation)
 - [Usage](#usage)
-    - [Configuration Of "Connector"](#configuration-of--connector-)
+    - [Configuration Of "Connector"](#configuration-of-connector)
     - [About Password Management](#about-password-management)
     - [Anonymous Connector](#anonymous-connector)
     - [Interactive Mode](#interactive-mode)
@@ -104,7 +105,20 @@ Preparation in progress.
 
 ## What Is Stew ?
 
-Stew is a tiny database (SQL) tool with JDBC.
+Stew is a tiny database (SQL) tool with JDBC.  
+Stew has not only GUI but also CUI.
+
+
+## Getting Started
+
+1. Prepare a RDBMS and its JDBC driver
+2. [Install](#installation) Stew5
+3. [Run app](#running-app)
+4. Operate [Configuration Of "Connector"](#configuration-of-connector)
+    - For example, the ID of connector is `connector1`
+5. Run `-c connector1`
+    - and Stew will connect to DB
+6. Type `> select 'hello, world!'`
 
 
 ## PRECAUTIONS
@@ -129,17 +143,14 @@ For details, see [How To Use - Configuration Of "Connector"](#configuration-of-c
 
 ## Installation
 
-Run the following command.
+Run the following command on your shell.
 
-```sh
-$ curl -fsSL http://bit.ly/inststew5 | sh
-```
+    $ curl -fsSL http://bit.ly/inststew5 | sh
 
 or
 
-```sh
-$ curl -fsSL https://goo.gl/2C55M4 | sh
-```
+    $ curl -fsSL https://goo.gl/2C55M4 | sh
+
 
 Both of these urls are shortened of `https://raw.githubusercontent.com/argius/Stew5/master/install.sh`.
 
@@ -148,24 +159,33 @@ To uninstall, remove `~/.stew` and `$(which stew5)`.
 
 You need only to download, see [the releases page](https://github.com/argius/Stew5/releases).
 
+In case of Windows without Unix-like environments, it is described as that Stew5 has been installed `%AppData%\Stew5` in the following discussion.
+
 
 ## Running App
 
 If you want to use GUI mode, execute the following command:
 
-    > java -jar stew.jar --gui
+    > stew5 --gui
 
 If you want to use CUI mode, execute the following command:
 
-    > java -jar stew.jar --cui
+    > stew5 --cui
 
-At first time, a system directory ".stew" created. It is used by some configurations.
-By default, ".stew" creates at the current directory.
+
+If you set the following configuration to `~/.stew/stew.properties`, Stew will start as GUI mode without `--gui` option. If you set 'CUI' to the property, it will run always as CUI.
+
+    stew.boot=GUI
+
+
+In case of Windows without Unix-like environments, make a shortcut with the following content.
+
+    javaw -jar %AppData%\Stew5\stew-5.x.x.jar --gui
 
 
 ## Uninstallation
 
-Remove all of installed files and ".stew" directory.
+If Stew5 has been installed by automatically, remove `$(which stew5)` file (symbolic link) and `~/.stew` directory.
 
 
 ----------------------------------------------------------------------------------------------------
@@ -183,7 +203,7 @@ In Stew, an asset of JDBC Connection called it "Connector".
 In CUI mode, to start edit tool, specifies --edit option.
 
     # command line
-    $ stew --edit
+    $ stew5 --edit
 
     # running stew
     > --edit
